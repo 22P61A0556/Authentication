@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useContext, ReactNode } from "react";
+import React, { useState, useEffect, createContext, useContext, ReactNode } from "react";
 import { User, InsertUser, LoginRequest } from "@shared/schema";
 import { useLocation } from "wouter";
 
@@ -12,7 +12,15 @@ interface AuthContextType {
   clearError: () => void;
 }
 
-const AuthContext = createContext<AuthContextType | null>(null);
+const AuthContext = createContext<AuthContextType>({
+  user: null,
+  login: async () => {},
+  register: async () => {},
+  logout: () => {},
+  isLoading: true,
+  error: null,
+  clearError: () => {},
+});
 
 const STORAGE_USERS_KEY = "users";
 const STORAGE_CURRENT_USER_KEY = "currentUser";
@@ -98,19 +106,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLocation("/login");
   };
 
-  const Provider = AuthContext.Provider;
-
   return (
-    <Provider value={{ user, login, register, logout, isLoading, error, clearError }}>
+    <AuthContext.Provider value={{ user, login, register, logout, isLoading, error, clearError }}>
       {children}
-    </Provider>
+    </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
+  return useContext(AuthContext);
 }
