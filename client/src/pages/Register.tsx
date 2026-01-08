@@ -10,7 +10,7 @@ export default function Register() {
     firstName: "",
     lastName: "",
     email: "",
-    password: ""
+    password: "",
   });
 
   useEffect(() => {
@@ -44,11 +44,17 @@ export default function Register() {
           )}
 
           <form onSubmit={handleSubmit}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "16px",
+              }}
+            >
               <Input
                 label="First Name"
                 name="firstName"
-                placeholder="Jane"
+                placeholder="first name"
                 value={formData.firstName}
                 onChange={handleChange}
                 required
@@ -56,7 +62,7 @@ export default function Register() {
               <Input
                 label="Last Name"
                 name="lastName"
-                placeholder="Doe"
+                placeholder="last name"
                 value={formData.lastName}
                 onChange={handleChange}
                 required
@@ -67,17 +73,17 @@ export default function Register() {
               label="Email Address"
               name="email"
               type="email"
-              placeholder="jane@example.com"
+              placeholder="Create a password"
               value={formData.email}
               onChange={handleChange}
               required
             />
-            
+
             <Input
               label="Password"
               name="password"
               type="password"
-              placeholder="Create a password"
+              placeholder="you@example.com"
               value={formData.password}
               onChange={handleChange}
               required
@@ -90,7 +96,7 @@ export default function Register() {
             </div>
 
             <p className="link-text">
-              Already have an account? 
+              Already have an account?
               <Link href="/login">Log in here</Link>
             </p>
           </form>
